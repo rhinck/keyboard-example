@@ -2,6 +2,7 @@ import { useHeaderHeight } from "@react-navigation/elements";
 import { useState } from "react";
 import {
 	Keyboard,
+	Platform,
 	Pressable,
 	StyleSheet,
 	Text,
@@ -18,7 +19,7 @@ export default function KeyboardAvoidingViewIssueScreen() {
 		<Pressable style={styles.screen} onPress={Keyboard.dismiss}>
 			<KeyboardAvoidingView
 				behavior="padding"
-				keyboardVerticalOffset={headerHeight}
+				keyboardVerticalOffset={Platform.OS === "ios" ? headerHeight : 0}
 				style={{ flex: 1 }}
 			>
 				<View style={styles.content}>
